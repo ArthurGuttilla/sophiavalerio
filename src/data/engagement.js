@@ -26,15 +26,18 @@ export const engagementDate = {
   readySummary: "Abra quando estiver pronta 💍",
 
   // Cena
-  turn: "E hoje, iniciamos um novo capítulo (formalmente)",
+  turn: "E hoje, iniciamos um novo capítulo (formalmente).",
   lookUp: "Agora tira os olhos da tela…\ne olha pra mim.",
-  lookUpButton: "olhei",
+  lookUpButton: "👀",
   question: "Já estamos casados desde que tomamos nossa decisão, mas que tal tornar esse pedido oficial?",
 
-  // Texto final, depois do "Sim" — TODO: escreva o seu.
+  // Texto final, depois do "Sim". Um item por parágrafo; \n quebra a linha.
   finale: [
-    "Escreva aqui o primeiro parágrafo do texto final.",
-    "Mais um parágrafo, se quiser.",
+    "Cresci vendo o amor de perto. Meus avós, pais da minha mãe, não se desgrudavam. Até a morte.\nMeus pais, dois pombinhos.",
+    "Esse momento celebra o início da nossa história, perpetuando um amor.\nQue ele sirva de exemplo para nossos filhos.",
+    "Viver ao seu lado será lembrar da minha essência diariamente.\nDo jeitinho que eu me sentia e do jeitinho que eu olhava para a vida quando criança.\nMas agora com sonhos e ambições de adulto.",
+    "Com o sonho de conhecer o mundo.\nCom o sonho de ter uma família.\nCom o sonho de viver a vida.",
+    "De todas as experiências que imagino, das boas às ruins que a vida proporciona, fico feliz em saber que elas serão ao seu lado, sempre.",
     "Te amo, minha noiva 💍",
   ],
 
@@ -87,24 +90,24 @@ export const sagaDate = {
   // { quote, cite } = citação.
   story: [
     "Esse anel foi pensado com muito carinho para representar nosso vínculo e respeitar a sua individualidade.",
-    "O design que elaborei tem diversas representações.",
+    "O design que elaborei tem dois principais significados.",
     {
       topic: "Arquitetura",
       text: "O trabalho foi elaborado para manter o modelo mais tradicional, mas sendo ele único. Ao fuçarmos o seu perfil, o time entendeu comigo seu estilo: tradicional, mas sofisticado. A solução: manter solitário, mas trabalhar uma arquitetura do aro.",
     },
     {
       topic: "Significado religioso",
-      text: "pensando nisso, precisavamos trabalhar algo que fizesse sentido. E então lembrei de meu amigo Mateus:",
+      text: "Pensando nisso, precisávamos trabalhar algo que fizesse sentido. E então lembrei de meu amigo Mateus:",
     },
     {
       quote: "De modo que já não são mais dois, porém uma só carne. Portanto, o que Deus ajuntou não o separe o homem.",
-      cite: "Mateus 19: 6",
+      cite: "Mateus 19:6",
     },
     "Os aros trabalham a união de dois corpos.",
-    "O diamante navete aponta para frente e para trás, o futuro que iremos construir juntos e o passado que não iremos nos esquecer: de nossa individualidade, de nossa história, de nossa vida como indivíduo.",
-    "O anel é único, elegante, tradicional, mas ao mesmo tempo sofisticada. Como você. Tudo pensado para você.",
+    "O diamante navete aponta para frente e para trás, o futuro que iremos construir juntos e o passado do qual não iremos nos esquecer: de nossa individualidade, de nossa história, de nossa vida como indivíduos.",
+    "O anel é único, elegante, tradicional, mas ao mesmo tempo sofisticado. Como você. Tudo pensado para você.",
     "Ah, eles ainda estão me devendo a gravação \"Guttilla\" para a srta. Guttilla lembrar sempre como se escreve esse nome.",
-    "A final, será o seu.",
+    "Afinal, será o seu.",
   ],
 
   // Linha do tempo da busca (aparece depois do texto).
@@ -117,7 +120,7 @@ export const sagaDate = {
     },
     {
       title: "Cotação e orçamento",
-      text: "+10 lojas, incluindo Gabi (eu não lembrava delas, foi um choque para os dois quando descobrimos tudo kkkkk)",
+      text: "+10 lojas, incluindo Gabi (eu não lembrava dela, foi um choque para os dois quando descobrimos tudo kkkkk)",
       photo: "media/images/saga-orcamento-gabi.png",
     },
     {
@@ -125,6 +128,11 @@ export const sagaDate = {
       title: "Projeto anel Sophia, com Crayons",
       link: { href: "https://www.crayons.com.br/", label: "Crayons" },
       instagram: "crayonsaopaulo",
+      // Fotos logo depois da janela do Instagram.
+      photos: [
+        "media/images/saga-crayons-1.jpg",
+        "media/images/saga-crayons-2.jpg",
+      ],
       // Moodboard do processo, em ordem cronológica: um bloco por lote.
       // { title (opcional), photos: ["media/images/saga-mood-1-01.jpg", ...] }
       moodboard: [
@@ -214,7 +222,7 @@ export const sagaDate = {
             "media/images/saga-mood-5-10.jpg",
             "media/images/saga-mood-5-11.jpg",
           ],
-          note: "Sempre me incomodei com as garras do diamante, demos um jeito de ser algo natural, orgânico, do jeito que gostamos.",
+          note: "Sempre me incomodei com as garras do diamante, então demos um jeito de deixar tudo natural, orgânico, do jeito que gostamos.",
         },
       ],
       // Quadros que fecham o moodboard, em ordem (vídeo ou imagem/GIF).

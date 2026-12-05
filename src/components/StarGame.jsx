@@ -253,7 +253,7 @@ export default function StarGame({ onRing }) {
   } else if (phase === "collect") {
     hint = `Sobraram ${KEEP}. Pegue uma a uma ✨ ${collected.length}/${KEEP}`;
   } else if (phase === "ring") {
-    hint = dodges === 0 ? "…" : dodges === 1 ? "ops" : "mais uma vez…";
+    hint = dodges === 0 ? "…" : dodges === 1 ? "ops" : "tem certeza?";
   }
 
   return (

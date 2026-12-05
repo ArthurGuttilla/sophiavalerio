@@ -114,7 +114,8 @@ export default function ProposalScene({ d, onBack }) {
           >
             <p className="proposal__turn">{d.lookUp}</p>
             <motion.button
-              className="btn btn--ghost"
+              className="btn btn--ghost proposal__eyes"
+              aria-label="olhei"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 2.5, duration: 0.6 }}

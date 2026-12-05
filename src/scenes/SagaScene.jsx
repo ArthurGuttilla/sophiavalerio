@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import Motif from "../components/Motif.jsx";
 import PolaroidShow from "../components/PolaroidShow.jsx";
@@ -59,7 +61,16 @@ function InstaWindow({ user }) {
 }
 
 function Timeline({ items, rise, base }) {
+  const [zoom, setZoom] = useState(null);
   return (
+    <>
+    {zoom && createPortal(
+      <div className="mood__zoom" onClick={() => setZoom(null)}>
+        <img src={`${import.meta.env.BASE_URL}${zoom}`} alt="" />
+        <button type="button" className="mood__close" aria-label="fechar">×</button>
+      </div>,
+      document.body
+    )}
     <ol className="saga__timeline">
       {items.map((it, i) => (
         <motion.li key={i} className="saga__step" {...rise(base + i * 0.12)}>
@@ -73,10 +84,20 @@ function Timeline({ items, rise, base }) {
             </figure>
           )}
           {it.instagram && <InstaWindow user={it.instagram} />}
+          {it.photos && it.photos.length > 0 && (
+            <div className="saga__photos">
+              {it.photos.map((f) => (
+                <figure key={f} className="saga__photo saga__photo--zoom" onClick={() => setZoom(f)}>
+                  <img src={`${import.meta.env.BASE_URL}${f}`} alt="" loading="lazy" />
+                </figure>
+              ))}
+            </div>
+          )}
           {it.moodboard && <Moodboard chapters={it.moodboard} ending={it.moodboardEnd} />}
         </motion.li>
       ))}
     </ol>
+    </>
   );
 }
 
