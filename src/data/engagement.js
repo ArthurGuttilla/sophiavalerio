@@ -38,6 +38,7 @@ export const engagementDate = {
     "Viver ao seu lado será lembrar da minha essência diariamente.\nDo jeitinho que eu me sentia e do jeitinho que eu olhava para a vida quando criança.\nMas agora com sonhos e ambições de adulto.",
     "Com o sonho de conhecer o mundo.\nCom o sonho de ter uma família.\nCom o sonho de viver a vida.",
     "De todas as experiências que imagino, das boas às ruins que a vida proporciona, fico feliz em saber que elas serão ao seu lado, sempre.",
+    "E eternamente te admirando.",
     "Te amo, minha noiva 💍",
   ],
 
