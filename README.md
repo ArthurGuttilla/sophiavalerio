@@ -42,7 +42,7 @@ src/
 
 ## Senha do gate
 
-Senha padrão: **`interestelar`**. É um cadeado leve (client-side) — afasta
+Senha padrão: **`admiração`**. É um cadeado leve (client-side) — afasta
 visitantes casuais e evita indexação, mas não é segurança real.
 
 Para trocar, siga as instruções em [`src/config.js`](./src/config.js).
