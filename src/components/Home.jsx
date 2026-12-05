@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Motif from "./Motif.jsx";
 import CallRanking from "./CallRanking.jsx";
 import Milestones from "./Milestones.jsx";
+import Letters from "./Letters.jsx";
 import PlacesMap from "./PlacesMap.jsx";
 import Terms from "./Terms.jsx";
 import Anniversary from "./Anniversary.jsx";
@@ -12,6 +13,8 @@ import { secretDate, tripDate, officialDate } from "../data/secret.js";
 import { getSeen, isUnlocked, allSeen, markAllSeen } from "../progress.js";
 import { penguinCount, allPenguins, markAllPenguins, PENGUIN_TOTAL } from "../penguins.js";
 import { PASSWORD_HASH, hashPassword } from "../config.js";
+import { engagementDate, sagaDate } from "../data/engagement.js";
+import { hasRing, saidYes } from "../engagement.js";
 
 const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const SESSION_KEY = "sv_unlocked";
@@ -73,6 +76,8 @@ function Calendar() {
   const seen = getSeen();
   const pengs = penguinCount();
   const secretUnlocked = allSeen(seen) && allPenguins();
+  const ringUnlocked = hasRing();
+  const engaged = saidYes();
 
   // Easter egg: 3 cliques na palavra "coração" liberam tudo (datas + pinguins).
   const heartTaps = useRef(0);
@@ -242,7 +247,7 @@ function Calendar() {
       transition={{ duration: 0.4 }}
     >
       <Motif variant="sparkle" />
-      <Anniversary />
+      <Anniversary onRing={() => setTick((t) => t + 1)} />
 
       <header className="home__head">
         <motion.p
@@ -435,6 +440,65 @@ function Calendar() {
               </button>
             </motion.li>
           )}
+
+          {/* 06/12 — o noivado. Travado até ela pegar o 💍 no jogo das estrelas. */}
+          <motion.li variants={card} className="cal__item">
+            <span className="cal__node cal__node--secret" aria-hidden="true" />
+            <button
+              className={`datecard datecard--secret datecard--ring ${ringUnlocked ? "" : "is-locked"}`}
+              onClick={guardClick(() => ringUnlocked && navigate(`/data/${engagementDate.id}`))}
+              disabled={!ringUnlocked}
+              aria-disabled={!ringUnlocked}
+              aria-label={
+                ringUnlocked
+                  ? `${engagementDate.dateLabel}, ${engaged ? engagementDate.title : "surpresa"}`
+                  : "Bloqueado, ainda não é hora"
+              }
+            >
+              <span className="datecard__chip">
+                <span className="datecard__day">06</span>
+                <span className="datecard__mon">dez</span>
+              </span>
+              <span className="datecard__body">
+                <span className="datecard__kicker">{engaged ? "Noivado" : engagementDate.kicker}</span>
+                <span className="datecard__title">
+                  {engaged ? engagementDate.title : engagementDate.lockedTitle}
+                </span>
+                <span className="datecard__summary">
+                  {engaged
+                    ? engagementDate.summary
+                    : ringUnlocked
+                    ? engagementDate.readySummary
+                    : engagementDate.lockedSummary}
+                </span>
+              </span>
+              <span className="datecard__arrow" aria-hidden="true">
+                {ringUnlocked ? (engaged ? "→" : "💍") : "🔒"}
+              </span>
+            </button>
+          </motion.li>
+
+          {/* A saga do anel — ao lado do 06/12, aparece depois do "Sim". */}
+          {engaged && (
+            <motion.li variants={card} className="cal__item">
+              <span className="cal__node cal__node--secret" aria-hidden="true" />
+              <button
+                className="datecard datecard--secret"
+                onClick={guardClick(() => navigate(`/data/${sagaDate.id}`))}
+                aria-label={`${sagaDate.title}, ${sagaDate.summary}`}
+              >
+                <span className="datecard__chip datecard__chip--secret">
+                  <span className="datecard__day">💍</span>
+                </span>
+                <span className="datecard__body">
+                  <span className="datecard__kicker">{sagaDate.kicker}</span>
+                  <span className="datecard__title">{sagaDate.title}</span>
+                  <span className="datecard__summary">{sagaDate.summary}</span>
+                </span>
+                <span className="datecard__arrow" aria-hidden="true">→</span>
+              </button>
+            </motion.li>
+          )}
         </motion.ul>
 
         <button
@@ -447,6 +511,8 @@ function Calendar() {
       </div>
 
       <Milestones />
+
+      <Letters />
 
       <CallRanking />
 

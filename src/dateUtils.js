@@ -1,5 +1,7 @@
+import { today } from "./today.js";
+
 // Diferença em anos, meses e dias entre uma data-base e hoje (calendário real).
-export function ymd(baseY, baseM, baseD, now = new Date()) {
+export function ymd(baseY, baseM, baseD, now = today()) {
   const from = new Date(baseY, baseM, baseD);
   let y = now.getFullYear() - from.getFullYear();
   let m = now.getMonth() - from.getMonth();

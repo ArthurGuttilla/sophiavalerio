@@ -1,17 +1,38 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { formatSince } from "../dateUtils.js";
+import { today } from "../today.js";
+import { isGameTime, saidYes, ENG_Y, ENG_M, ENG_D } from "../engagement.js";
+import StarGame from "./StarGame.jsx";
 
 // Comemorações mensais:
 //  - dia 06: estrelinhas + "há quanto tempo estão saindo" (desde 06/04/2026)
+//            → a partir de 06/12/2026: jogo das estrelas até pegar o 💍;
+//              depois do "sim", também mostra há quanto tempo estão noivos
 //  - dia 20: corações + "há quanto tempo escolheram namorar" (desde 20/06/2026)
 function getConfig(day) {
   if (day === 6) {
+    let message = `Sophia e Arthur estão saindo há ${formatSince(2026, 4, 6)}.`;
+    let lines = null;
+    if (saidYes()) {
+      // Depois do noivado: os três marcos do dia 6 dentro do card.
+      const since = (y, m, d) => {
+        const raw = formatSince(y, m, d);
+        return raw === "hoje" ? "0 dias" : raw;
+      };
+      message = "Sophia e Arthur estão…";
+      lines = [
+        { num: since(2026, 3, 6), verb: "conversando" },
+        { num: since(2026, 4, 6), verb: "se encontrando" },
+        { num: since(ENG_Y, ENG_M, ENG_D), verb: "noivos 💍" },
+      ];
+    }
     return {
-      key: "saindo",
-      emojis: ["⭐", "✨", "🌟"],
-      title: "Dia 6 🌟",
-      message: `Sophia e Arthur estão saindo há ${formatSince(2026, 4, 6)}.`,
+      key: saidYes() ? "noivos" : "saindo",
+      emojis: saidYes() ? ["💍", "⭐", "✨", "💍", "🌟"] : ["⭐", "✨", "🌟"],
+      lines,
+      title: saidYes() ? "Dia 6 💍" : "Dia 6 🌟",
+      message,
     };
   }
   if (day === 20) {
@@ -25,9 +46,14 @@ function getConfig(day) {
   return null;
 }
 
-export default function Anniversary() {
+export default function Anniversary({ onRing }) {
+  const game = useMemo(() => isGameTime(), []);
+  return game ? <StarGame onRing={onRing} /> : <MonthlyPopup />;
+}
+
+function MonthlyPopup() {
   const reduce = useReducedMotion();
-  const cfg = useMemo(() => getConfig(new Date().getDate()), []);
+  const cfg = useMemo(() => getConfig(today().getDate()), []);
   const [show, setShow] = useState(() => {
     if (!cfg) return false;
     try {
@@ -103,6 +129,15 @@ export default function Anniversary() {
           <span className="anniv__emoji" aria-hidden="true">{cfg.emojis[0]}</span>
           <p className="anniv__title">{cfg.title}</p>
           <p className="anniv__message">{cfg.message}</p>
+          {cfg.lines && (
+            <ul className="anniv__lines">
+              {cfg.lines.map((l) => (
+                <li key={l.verb}>
+                  há <strong>{l.num}</strong> {l.verb}
+                </li>
+              ))}
+            </ul>
+          )}
           <button className="btn" onClick={() => setShow(false)}>fechar</button>
         </motion.div>
       </motion.div>

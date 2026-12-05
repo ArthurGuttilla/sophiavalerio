@@ -5,6 +5,8 @@ import Motif from "./Motif.jsx";
 import { getDate } from "../data/dates.js";
 import { secretDate, SECRET_ID, tripDate, TRIP_ID, officialDate, OFFICIAL_ID } from "../data/secret.js";
 import { canAccess, markSeen, allSeen } from "../progress.js";
+import { engagementDate, ENGAGEMENT_ID, sagaDate, SAGA_ID } from "../data/engagement.js";
+import { hasRing, saidYes } from "../engagement.js";
 import { PENGUIN_DATES, hasPenguin, allPenguins } from "../penguins.js";
 import Penguin from "./Penguin.jsx";
 import {
@@ -46,8 +48,14 @@ export default function Experience() {
   const isSecret = id === SECRET_ID;
   const isTrip = id === TRIP_ID;
   const isOfficial = id === OFFICIAL_ID;
+  const isEngagement = id === ENGAGEMENT_ID;
+  const isSaga = id === SAGA_ID;
   const isPostFinal = isSecret || isTrip || isOfficial;
-  const d = isSecret
+  const d = isSaga
+    ? sagaDate
+    : isEngagement
+    ? engagementDate
+    : isSecret
     ? secretDate
     : isTrip
     ? tripDate
@@ -56,18 +64,26 @@ export default function Experience() {
     : getDate(id);
 
   // Guarda de acesso: bloqueia deep-link para data ainda trancada.
-  const allowed = isPostFinal ? allSeen() && allPenguins() : d ? canAccess(id) : false;
+  const allowed = isSaga
+    ? saidYes()
+    : isEngagement
+    ? hasRing()
+    : isPostFinal
+    ? allSeen() && allPenguins()
+    : d
+    ? canAccess(id)
+    : false;
 
   // Marca a data como vista (libera a próxima) ao abrir.
   useEffect(() => {
-    if (d && allowed && !isPostFinal) markSeen(id);
-  }, [id, d, allowed, isPostFinal]);
+    if (d && allowed && !isPostFinal && !isEngagement && !isSaga) markSeen(id);
+  }, [id, d, allowed, isPostFinal, isEngagement]);
 
   if (!d || !allowed) return <Navigate to="/home" replace />;
 
   const onBack = () => navigate("/home");
   const Scene = d.scene && SCENES[d.scene];
-  const showPenguin = !isSecret && PENGUIN_DATES.includes(id) && !hasPenguin(id);
+  const showPenguin = !isSecret && !isEngagement && !isSaga && PENGUIN_DATES.includes(id) && !hasPenguin(id);
 
   return (
     <>
