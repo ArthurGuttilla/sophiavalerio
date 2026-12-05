@@ -18,10 +18,16 @@ export default function PlacesMap() {
     });
     mapRef.current = map;
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd",
+    // Mapa claro da Esri (não exige chave de API; o CARTO passou a exigir).
+    const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
+    L.tileLayer(`${esri}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+      maxNativeZoom: 16,
       maxZoom: 19,
-      attribution: "© OpenStreetMap © CARTO",
+      attribution: "© Esri, HERE, Garmin, © OpenStreetMap",
+    }).addTo(map);
+    L.tileLayer(`${esri}/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
+      maxNativeZoom: 16,
+      maxZoom: 19,
     }).addTo(map);
 
     const pts = [];
