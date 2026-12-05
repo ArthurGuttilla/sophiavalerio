@@ -1810,3 +1810,205 @@
 }
 .proposal__turn { white-space: pre-line; }
 .saga__ring { display: block; text-align: center; font-size: 3rem; line-height: 1; margin-bottom: var(--space-3); }
+
+/* A saga do anel — tópicos e citação */
+.saga__topic {
+  text-align: left;
+  border-left: 2px solid var(--color-muted);
+  padding: 2px 0 2px var(--space-2);
+}
+.saga__topic-name {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+.saga__topic p { margin: 0; }
+.saga__quote {
+  margin: var(--space-2) auto;
+  max-width: 30ch;
+  font-style: italic;
+  font-size: 1.15em;
+  text-align: center;
+}
+.saga__quote p { margin: 0; }
+.saga__quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* A saga do anel — linha do tempo da busca */
+.saga__timeline {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0 0 0 var(--space-3);
+  border-left: 1px dashed var(--color-muted);
+  text-align: left;
+}
+.saga__step { position: relative; padding-bottom: var(--space-4); }
+.saga__step:last-child { padding-bottom: 0; }
+.saga__dot {
+  position: absolute;
+  left: calc(-1 * var(--space-3) - 6px);
+  top: 4px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+}
+.saga__date {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 4px;
+}
+.saga__step-title { margin: 0; font-size: 1.25rem; font-weight: 600; color: var(--color-text); }
+.saga__step-title a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
+.saga__step-text { margin: 6px 0 0; }
+.saga__photo {
+  margin: var(--space-2) 0 0;
+  padding: 10px 10px 28px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(62, 52, 43, 0.18);
+  transform: rotate(-1.5deg);
+  max-width: 100%;
+}
+.saga__photo img { display: block; width: 100%; height: auto; }
+
+/* Janela do Instagram */
+.igwin {
+  display: block;
+  margin-top: var(--space-2);
+  max-width: 360px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(62, 52, 43, 0.16);
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.igwin:hover { transform: translateY(-2px); }
+.igwin__bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px;
+  background: var(--color-surface);
+}
+.igwin__bar span { width: 10px; height: 10px; border-radius: 50%; background: #e0675b; }
+.igwin__bar span:nth-child(2) { background: #e9b949; }
+.igwin__bar span:nth-child(3) { background: #69b96a; }
+.igwin__bar em {
+  margin-left: 8px; font-style: normal;
+  font-family: var(--font-ui); font-size: 0.72rem; color: var(--color-secondary);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.igwin__body { display: flex; align-items: center; gap: 12px; padding: 14px; }
+.igwin__avatar {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; padding: 3px;
+  background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+}
+.igwin__avatar span {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  border-radius: 50%; background: #fff; border: 2px solid #fff; font-size: 1.4rem;
+}
+.igwin__info { flex: 1; min-width: 0; display: flex; flex-direction: column; font-family: var(--font-ui); }
+.igwin__info strong { font-size: 0.95rem; }
+.igwin__info small { font-size: 0.75rem; color: var(--color-secondary); }
+.igwin__btn {
+  flex: none; padding: 6px 12px; border-radius: 8px;
+  background: #0095f6; color: #fff;
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600;
+}
+.saga__step-title, .saga__step-text { font-family: var(--font-serif); }
+.saga__step-text { font-size: 1.1rem; line-height: 1.55; }
+
+/* Moodboard da saga */
+.mood {
+  position: relative;
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  border-radius: 6px;
+  background:
+    radial-gradient(rgba(142, 132, 104, 0.16) 1px, transparent 1.2px) 0 0 / 14px 14px,
+    var(--color-surface);
+  box-shadow: inset 0 0 0 1px rgba(142, 132, 104, 0.18), 0 10px 28px rgba(62, 52, 43, 0.12);
+}
+.mood__label {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+  padding: 4px 14px; white-space: nowrap;
+  background: var(--color-bg);
+  font-family: var(--font-wordmark); font-size: 1.25rem; color: var(--color-secondary);
+  box-shadow: 0 2px 6px rgba(62, 52, 43, 0.12);
+}
+.mood__chapter + .mood__chapter { margin-top: var(--space-4); }
+.mood__head { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-2); }
+.mood__num {
+  display: grid; place-items: center; flex: none;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--color-accent); color: var(--color-bg);
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600;
+}
+.mood__title { font-family: var(--font-wordmark); font-size: 1.5rem; color: var(--color-text); line-height: 1.1; }
+.mood__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 18px 14px;
+  align-items: start;
+}
+.mood__pin {
+  position: relative; display: block; width: 100%;
+  padding: 6px 6px 14px; border: 0; cursor: zoom-in;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(62, 52, 43, 0.18);
+}
+.mood__pin img { display: block; width: 100%; height: auto; pointer-events: none; }
+.mood__tape {
+  position: absolute; top: -9px; left: 50%; width: 46px; height: 16px; margin-left: -23px;
+  background: rgba(233, 222, 196, 0.85);
+  box-shadow: 0 1px 2px rgba(62, 52, 43, 0.12);
+}
+.mood__zoom {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(30, 25, 20, 0.86); cursor: zoom-out;
+}
+.mood__zoom img { max-width: 100%; max-height: 88vh; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); }
+.mood__close {
+  position: absolute; top: 12px; right: 16px;
+  border: 0; background: none; color: #fff; font-size: 2rem; line-height: 1; cursor: pointer;
+}
+.mood__video {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  padding: 8px 8px 22px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(62, 52, 43, 0.2);
+  transform: rotate(-1deg);
+}
+.mood__video video { display: block; width: 100%; height: auto; background: #000; }
+.mood__video--img { max-width: 360px; }
+.mood__video img { display: block; width: 100%; height: auto; }
+.mood__note {
+  margin: var(--space-3) auto 0;
+  max-width: 34ch;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}

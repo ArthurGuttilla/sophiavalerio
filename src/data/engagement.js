@@ -83,10 +83,146 @@ export const sagaDate = {
   scene: "saga",
   motif: "hearts",
   summary: "Como cheguei ao seu anel de noivado.",
+  // Itens: texto simples = parágrafo; { topic, text } = tópico em destaque;
+  // { quote, cite } = citação.
   story: [
-    "TODO: escreva aqui o começo da saga — quando você decidiu e por onde começou.",
-    "TODO: as idas e vindas, as escolhas, os perrengues.",
-    "TODO: o dia em que o anel ficou pronto.",
+    "Esse anel foi pensado com muito carinho para representar nosso vínculo e respeitar a sua individualidade.",
+    "O design que elaborei tem diversas representações.",
+    {
+      topic: "Arquitetura",
+      text: "O trabalho foi elaborado para manter o modelo mais tradicional, mas sendo ele único. Ao fuçarmos o seu perfil, o time entendeu comigo seu estilo: tradicional, mas sofisticado. A solução: manter solitário, mas trabalhar uma arquitetura do aro.",
+    },
+    {
+      topic: "Significado religioso",
+      text: "pensando nisso, precisavamos trabalhar algo que fizesse sentido. E então lembrei de meu amigo Mateus:",
+    },
+    {
+      quote: "De modo que já não são mais dois, porém uma só carne. Portanto, o que Deus ajuntou não o separe o homem.",
+      cite: "Mateus 19: 6",
+    },
+    "Os aros trabalham a união de dois corpos.",
+    "O diamante navete aponta para frente e para trás, o futuro que iremos construir juntos e o passado que não iremos nos esquecer: de nossa individualidade, de nossa história, de nossa vida como indivíduo.",
+    "O anel é único, elegante, tradicional, mas ao mesmo tempo sofisticada. Como você. Tudo pensado para você.",
+    "Ah, eles ainda estão me devendo a gravação \"Guttilla\" para a srta. Guttilla lembrar sempre como se escreve esse nome.",
+    "A final, será o seu.",
+  ],
+
+  // Linha do tempo da busca (aparece depois do texto).
+  // Campos: date, title, text, photo (arquivo com extensão em public/),
+  // link { href, label }, instagram (usuário, sem @).
+  timeline: [
+    {
+      date: "30 de agosto de 2026",
+      title: "Início da busca",
+    },
+    {
+      title: "Cotação e orçamento",
+      text: "+10 lojas, incluindo Gabi (eu não lembrava delas, foi um choque para os dois quando descobrimos tudo kkkkk)",
+      photo: "media/images/saga-orcamento-gabi.png",
+    },
+    {
+      date: "15 de setembro – 4 de dezembro",
+      title: "Projeto anel Sophia, com Crayons",
+      link: { href: "https://www.crayons.com.br/", label: "Crayons" },
+      instagram: "crayonsaopaulo",
+      // Moodboard do processo, em ordem cronológica: um bloco por lote.
+      // { title (opcional), photos: ["media/images/saga-mood-1-01.jpg", ...] }
+      moodboard: [
+        {
+          // Lote 1
+          photos: [
+            "media/images/saga-mood-1-01.png",
+            "media/images/saga-mood-1-02.webp",
+            "media/images/saga-mood-1-03.webp",
+            "media/images/saga-mood-1-04.webp",
+            "media/images/saga-mood-1-05.webp",
+            "media/images/saga-mood-1-06.webp",
+            "media/images/saga-mood-1-07.webp",
+            "media/images/saga-mood-1-08.webp",
+          ],
+        },
+        {
+          // Lote 2
+          photos: [
+            "media/images/saga-mood-2-01.jpg",
+            "media/images/saga-mood-2-02.jpg",
+            "media/images/saga-mood-2-03.webp",
+            "media/images/saga-mood-2-04.webp",
+            "media/images/saga-mood-2-05.webp",
+            "media/images/saga-mood-2-06.webp",
+            "media/images/saga-mood-2-07.webp",
+            "media/images/saga-mood-2-08.webp",
+            "media/images/saga-mood-2-09.webp",
+            "media/images/saga-mood-2-10.webp",
+            "media/images/saga-mood-2-11.jpg",
+            "media/images/saga-mood-2-12.jpg",
+            "media/images/saga-mood-2-13.jpg",
+            "media/images/saga-mood-2-14.jpg",
+            "media/images/saga-mood-2-15.jpg",
+            "media/images/saga-mood-2-16.webp",
+            "media/images/saga-mood-2-17.webp",
+            "media/images/saga-mood-2-18.jpg",
+            "media/images/saga-mood-2-19.jpg",
+          ],
+          // Linha escrita à mão depois das fotos do lote.
+          note: "Primeiro contrato fechado era um modelo de 1,5 quilates central + 4 pedras de 0,5 quilates (ainda bem que mudei de ideia)",
+        },
+        {
+          // Lote 3
+          photos: [
+            "media/images/saga-mood-3-01.jpg",
+            "media/images/saga-mood-3-02.jpg",
+            "media/images/saga-mood-3-03.jpg",
+            "media/images/saga-mood-3-04.jpg",
+            "media/images/saga-mood-3-05.jpg",
+            "media/images/saga-mood-3-06.jpg",
+            "media/images/saga-mood-3-07.jpg",
+            "media/images/saga-mood-3-08.jpg",
+            "media/images/saga-mood-3-09.jpg",
+            "media/images/saga-mood-3-10.jpg",
+            "media/images/saga-mood-3-11.jpg",
+            "media/images/saga-mood-3-12.jpg",
+          ],
+        },
+        {
+          // Lote 4
+          photos: [
+            "media/images/saga-mood-4-01.jpg",
+            "media/images/saga-mood-4-02.jpg",
+            "media/images/saga-mood-4-03.jpg",
+            "media/images/saga-mood-4-04.jpg",
+            "media/images/saga-mood-4-05.jpg",
+            "media/images/saga-mood-4-06.jpg",
+            "media/images/saga-mood-4-07.jpg",
+            "media/images/saga-mood-4-08.jpg",
+            "media/images/saga-mood-4-09.jpg",
+            "media/images/saga-mood-4-10.jpg",
+          ],
+        },
+        {
+          // Lote 5
+          photos: [
+            "media/images/saga-mood-5-01.jpg",
+            "media/images/saga-mood-5-02.jpg",
+            "media/images/saga-mood-5-03.jpg",
+            "media/images/saga-mood-5-04.jpg",
+            "media/images/saga-mood-5-05.jpg",
+            "media/images/saga-mood-5-06.jpg",
+            "media/images/saga-mood-5-07.jpg",
+            "media/images/saga-mood-5-08.jpg",
+            "media/images/saga-mood-5-09.jpg",
+            "media/images/saga-mood-5-10.jpg",
+            "media/images/saga-mood-5-11.jpg",
+          ],
+          note: "Sempre me incomodei com as garras do diamante, demos um jeito de ser algo natural, orgânico, do jeito que gostamos.",
+        },
+      ],
+      // Quadros que fecham o moodboard, em ordem (vídeo ou imagem/GIF).
+      moodboardEnd: [
+        { video: "media/videos/saga-anel-final.mp4" },
+        { image: "media/images/saga-anel-final.gif" },
+      ],
+    },
   ],
   photos: [],
 };
