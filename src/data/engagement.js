@@ -105,7 +105,10 @@ export const sagaDate = {
       cite: "Mateus 19:6",
     },
     "Os aros trabalham a união de dois corpos.",
-    "O diamante navete aponta para frente e para trás, o futuro que iremos construir juntos e o passado do qual não iremos nos esquecer: de nossa individualidade, de nossa história, de nossa vida como indivíduos.",
+    {
+      topic: "Significado temporal",
+      text: "O diamante navete aponta para frente e para trás, o futuro que iremos construir juntos e o passado do qual não iremos nos esquecer: de nossa individualidade, de nossa história, de nossa vida como indivíduos.",
+    },
     "O anel é único, elegante, tradicional, mas ao mesmo tempo sofisticado. Como você. Tudo pensado para você.",
     "Ah, eles ainda estão me devendo a gravação \"Guttilla\" para a srta. Guttilla lembrar sempre como se escreve esse nome.",
     "Afinal, será o seu.",
