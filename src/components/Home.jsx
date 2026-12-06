@@ -12,7 +12,7 @@ import { dates } from "../data/dates.js";
 import { secretDate, tripDate, officialDate } from "../data/secret.js";
 import { getSeen, isUnlocked, allSeen, markAllSeen } from "../progress.js";
 import { penguinCount, allPenguins, markAllPenguins, PENGUIN_TOTAL } from "../penguins.js";
-import { PASSWORD_HASH, hashPassword } from "../config.js";
+import { checkPassword } from "../config.js";
 import { engagementDate, sagaDate } from "../data/engagement.js";
 import { hasRing, saidYes } from "../engagement.js";
 
@@ -25,7 +25,7 @@ function PasswordGate({ onUnlock }) {
 
   function submit(e) {
     e.preventDefault();
-    if (hashPassword(value) === PASSWORD_HASH) {
+    if (checkPassword(value)) {
       sessionStorage.setItem(SESSION_KEY, "1");
       onUnlock();
     } else {

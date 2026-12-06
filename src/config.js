@@ -14,12 +14,32 @@
 //  Observação: isto é um cadeado leve — afasta visitantes casuais e
 //  evita indexação, mas não é segurança real (o conteúdo está no código).
 //
+import { today } from "./today.js";
+
 export const PASSWORD_HASH = 695893318; // "admiração"
+
+// Senhas de um dia só: nesse dia, SÓ elas funcionam (a senha normal não).
+// Chave "AAAA-MM-DD" (data do aparelho; respeita ?dia= para testes).
+const DAY_PASSWORDS = {
+  "2026-12-06": [4114330322, 2737954245], // "patagônia" / "patagonia"
+};
+
+function todayKey() {
+  const d = today();
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+export function checkPassword(str) {
+  const h = hashPassword(str);
+  const special = DAY_PASSWORDS[todayKey()];
+  return special ? special.includes(h) : h === PASSWORD_HASH;
+}
 
 // Algoritmo de hash (FNV-1a) — precisa bater com o usado acima.
 export function hashPassword(str) {
   let x = 0x811c9dc5;
-  const s = String(str).toLowerCase().trim();
+  const s = String(str).normalize("NFC").toLowerCase().trim();
   for (let i = 0; i < s.length; i++) {
     x ^= s.charCodeAt(i);
     x = Math.imul(x, 0x01000193);
